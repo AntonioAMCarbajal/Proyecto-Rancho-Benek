@@ -1,0 +1,369 @@
+[
+    {
+        "id": "390ea0da8ecf1411",
+        "type": "tab",
+        "label": "Monitoreo de Macronutrientes_LoRa",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "eaf4e563c81a48f4",
+        "type": "serial in",
+        "z": "390ea0da8ecf1411",
+        "name": "",
+        "serial": "1b76f4a840d9813d",
+        "x": 150,
+        "y": 340,
+        "wires": [
+            [
+                "9058f3f8b041d66f",
+                "a60f0b850086e3b3",
+                "1396b07f40d6eda1"
+            ]
+        ]
+    },
+    {
+        "id": "23a1124370b733b3",
+        "type": "function",
+        "z": "390ea0da8ecf1411",
+        "name": "function",
+        "func": "var Temp_Suelo = parseFloat(msg.payload.TempSuelo);\nvar Hum_Suelo = parseFloat(msg.payload.HumSuelo);\nvar EC_Suelo = parseFloat(msg.payload.EC);\nvar ph = parseFloat(msg.payload.pH);\nvar Nitrogeno = parseInt(msg.payload.Nitrogeno);\nvar Fosforo = parseInt(msg.payload.Fosforo);\nvar Potasio = parseInt(msg.payload.Potasio);\nvar Temp_Ambiente = parseFloat(msg.payload.TempAmbiente);\nvar Hum_Ambiente = parseFloat(msg.payload.HumAmbiente);\n\nvar T_Fahrenheit = (Temp_Ambiente * 9 / 5) + 32;\nvar RH = Hum_Ambiente;\n\n// Fórmula simplificada de Steadman para aproximación rápida\nvar HI = 0.5 * (T_Fahrenheit + 61.0 + ((T_Fahrenheit - 68.0) * 1.2) + (RH * 0.094));\n\n// Si el índice supera o iguala los 80°F (~26.6°C), aplicamos la regresión completa de Rothfusz\nif (HI >= 80) {\n    HI = -42.379 \n         + 2.04901523 * T_Fahrenheit \n         + 10.14333127 * RH \n         - 0.22475541 * T_Fahrenheit * RH \n         - 0.00683783 * T_Fahrenheit * T_Fahrenheit \n         - 0.05481717 * RH * RH \n         + 0.00122874 * T_Fahrenheit * T_Fahrenheit * RH \n         + 0.00085282 * T_Fahrenheit * RH * RH \n         - 0.00000199 * T_Fahrenheit * T_Fahrenheit * RH * RH;\n\n    // Ajustes por extremos de humedad y temperatura\n    if (RH < 13 && T_Fahrenheit >= 80 && T_Fahrenheit <= 112) {\n        var adjustment = ((13 - RH) / 4) * Math.sqrt((17 - Math.abs(T_Fahrenheit - 95.0)) / 17);\n        HI -= adjustment;\n    } else if (RH > 85 && T_Fahrenheit >= 80 && T_Fahrenheit <= 87) {\n        var adjustment = ((RH - 85) / 10) * ((87 - T_Fahrenheit) / 5);\n        HI += adjustment;\n    }\n}\n\n// Convertimos el resultado final de Fahrenheit a Celsius\nvar sensacionTermica = parseFloat(((HI - 32) * 5 / 9).toFixed(1));\nmsg.topic = \"INSERT INTO dispositivo_no1(Temp_Suelo, Hum_Suelo, EC_Suelo, pH, Nitrogeno, Fosforo, Potasio, Temp_Ambiente, Hum_Ambiente, Sensacion_Termica) VALUES('\" + Temp_Suelo + \"', '\" + Hum_Suelo + \"', '\"+ EC_Suelo +\"', '\" + ph + \"', '\" + Nitrogeno + \"', '\" + Fosforo + \"', '\" + Potasio + \"', '\" + Temp_Ambiente + \"', '\" + Hum_Ambiente + \"', '\" + sensacionTermica + \"')\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 460,
+        "wires": [
+            [
+                "8917c0df21f8b153"
+            ]
+        ]
+    },
+    {
+        "id": "e9cefd8a3c86b0ad",
+        "type": "inject",
+        "z": "390ea0da8ecf1411",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 200,
+        "wires": [
+            [
+                "af25618f88a7aa19",
+                "a4860197c6f1a537"
+            ]
+        ]
+    },
+    {
+        "id": "af25618f88a7aa19",
+        "type": "function",
+        "z": "390ea0da8ecf1411",
+        "name": "function 2",
+        "func": "let ahora = new Date();\nlet hora = ahora.getHours();\nlet minuto = ahora.getMinutes();\nlet segundo = ahora.getSeconds();\n\nif (minuto % 10 === 0 && segundo === 0) {\n    msg.payload = \"1\";\n    return msg;\n} \nelse {\n    return null;\n}",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 200,
+        "wires": [
+            [
+                "86d6969d62e981a9",
+                "6bb843c097e224f5"
+            ]
+        ]
+    },
+    {
+        "id": "86d6969d62e981a9",
+        "type": "debug",
+        "z": "390ea0da8ecf1411",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "1396b07f40d6eda1",
+        "type": "function",
+        "z": "390ea0da8ecf1411",
+        "name": "function 3",
+        "func": "// 1. Limpiamos cualquier salto de línea o espacio basura que mande el puerto\nvar textoLimpio = msg.payload.trim(); \nvar datos;\n\n// 2. Intentamos convertirlo\ntry {\n    datos = JSON.parse(textoLimpio);\n} catch (error) {\n    node.status({ fill: \"yellow\", shape: \"ring\", text: \"Basura en el texto...\" });\n    return null; \n}\n\n// 3. Matemática\nvar Temperatura = parseFloat(datos.TempSuelo);\nvar Humedad = parseFloat(datos.HumSuelo);\nvar ConductividadElectrica = parseFloat(datos.EC);\nvar pH = parseFloat(datos.pH);\nvar Nitrogeno = parseInt(datos.Nitrogeno);\nvar Fosforo = parseInt(datos.Fosforo);\nvar Potasio = parseInt(datos.Potasio);\nvar TemperaturaAmbiente = parseFloat(datos.TempAmbiente);\nvar HumedadRelativa = parseFloat(datos.HumAmbiente);\n\nvar a = 17.27;\nvar b = 237.7;\nvar puntorocio = (b * ((a * TemperaturaAmbiente) / (b + TemperaturaAmbiente) + Math.log(HumedadRelativa / 100))) / (a - ((a * TemperaturaAmbiente) / (b + TemperaturaAmbiente) + Math.log(HumedadRelativa / 100)));\nvar es = 0.6108 * Math.exp((17.27 * TemperaturaAmbiente) / (TemperaturaAmbiente + 237.3));\nvar ea = es * (HumedadRelativa / 100);\nvar vpd = es - ea;\n\nvar T_Fahrenheit = (TemperaturaAmbiente * 9 / 5) + 32;\nvar RH = HumedadRelativa;\n\n// Fórmula simplificada de Steadman para aproximación rápida\nvar HI = 0.5 * (T_Fahrenheit + 61.0 + ((T_Fahrenheit - 68.0) * 1.2) + (RH * 0.094));\n\n// Si el índice supera o iguala los 80°F (~26.6°C), aplicamos la regresión completa de Rothfusz\nif (HI >= 80) {\n    HI = -42.379 \n         + 2.04901523 * T_Fahrenheit \n         + 10.14333127 * RH \n         - 0.22475541 * T_Fahrenheit * RH \n         - 0.00683783 * T_Fahrenheit * T_Fahrenheit \n         - 0.05481717 * RH * RH \n         + 0.00122874 * T_Fahrenheit * T_Fahrenheit * RH \n         + 0.00085282 * T_Fahrenheit * RH * RH \n         - 0.00000199 * T_Fahrenheit * T_Fahrenheit * RH * RH;\n\n// Ajustes por extremos de humedad y temperatura\n    if (RH < 13 && T_Fahrenheit >= 80 && T_Fahrenheit <= 112) {\n        var adjustment = ((13 - RH) / 4) * Math.sqrt((17 - Math.abs(T_Fahrenheit - 95.0)) / 17);\n        HI -= adjustment;\n    } else if (RH > 85 && T_Fahrenheit >= 80 && T_Fahrenheit <= 87) {\n        var adjustment = ((RH - 85) / 10) * ((87 - T_Fahrenheit) / 5);\n        HI += adjustment;\n    }\n}\n\n// Convertimos el resultado final de Fahrenheit a Celsius\nvar Sensaciontermica = (HI - 32) * 5 / 9;\n\n// 4. DEFINIMOS EL ID DEL SENSOR (Dinámico)\nvar idSensorActual = \"AGRO-BENEK-90-15-06-FC-A6-B8\"; \n\n// 5. ESTRUCTURA DE DATOS PARA FIREBASE (REST API)\nvar camposRest = {\n    fields: {\n        //Temperatura: { doubleValue: Temperatura },\n        Temperatura: { doubleValue: Temperatura },\n        Humedad: { doubleValue: Humedad },\n        ConductividadElectrica: { doubleValue: ConductividadElectrica },\n        pH: { doubleValue: pH },\n        Nitrogeno: { integerValue: Nitrogeno },\n        Fosforo: { integerValue: Fosforo },\n        Potasio: { integerValue: Potasio },\n        Temperatura_Ambiental: { doubleValue: TemperaturaAmbiente },\n        Humedad_Relativa: { doubleValue: HumedadRelativa },\n        PuntoDeRocio: { doubleValue: puntorocio },\n        VPD: { doubleValue: vpd },\n        SensacionTermica: {doubleValue: Sensaciontermica},\n        TokenHardware: { stringValue: \"NodeREDAgro2026\" },\n        timestamp: { timestampValue: new Date().toISOString() }\n    }\n};\n\n// --- MENSAJE 1: Actualiza el estado actual del sensor (PATCH al documento principal) ---\nvar msgActual = {\n    url: \"https://firestore.googleapis.com/v1/projects/invernadero-4b0aa/databases/(default)/documents/sensores/\" + idSensorActual,\n    method: \"PATCH\",\n    payload: camposRest\n};\n\n// --- MENSAJE 2: Inserta un nuevo registro en el historial (POST a la subcarpeta telemetria) ---\nvar msgTelemetria = {\n    url: \"https://firestore.googleapis.com/v1/projects/invernadero-4b0aa/databases/(default)/documents/sensores/\" + idSensorActual + \"/telemetria\",\n    method: \"POST\",\n    payload: camposRest\n};\n\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Enviando estado e historial...\" });\n\n// Al retornar un array [msg1, msg2], Node-RED ejecuta ambas peticiones HTTP en paralelo\nreturn [msgActual, msgTelemetria];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 340,
+        "wires": [
+            [
+                "ab2a41f2fa4997b5"
+            ],
+            [
+                "884620bfc8ec2c08"
+            ]
+        ]
+    },
+    {
+        "id": "9058f3f8b041d66f",
+        "type": "debug",
+        "z": "390ea0da8ecf1411",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "ab2a41f2fa4997b5",
+        "type": "http request",
+        "z": "390ea0da8ecf1411",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 570,
+        "y": 300,
+        "wires": [
+            [
+                "f18dfc3bf7f8cf74"
+            ]
+        ]
+    },
+    {
+        "id": "884620bfc8ec2c08",
+        "type": "http request",
+        "z": "390ea0da8ecf1411",
+        "name": "",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 570,
+        "y": 380,
+        "wires": [
+            [
+                "317951f776bc13d4"
+            ]
+        ]
+    },
+    {
+        "id": "317951f776bc13d4",
+        "type": "debug",
+        "z": "390ea0da8ecf1411",
+        "name": "debug 7",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "f18dfc3bf7f8cf74",
+        "type": "debug",
+        "z": "390ea0da8ecf1411",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "6bb843c097e224f5",
+        "type": "serial out",
+        "z": "390ea0da8ecf1411",
+        "name": "",
+        "serial": "1b76f4a840d9813d",
+        "x": 550,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "a60f0b850086e3b3",
+        "type": "json",
+        "z": "390ea0da8ecf1411",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 330,
+        "y": 460,
+        "wires": [
+            [
+                "23a1124370b733b3",
+                "d92006e5b87770e0"
+            ]
+        ]
+    },
+    {
+        "id": "d92006e5b87770e0",
+        "type": "debug",
+        "z": "390ea0da8ecf1411",
+        "name": "debug 9",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "282518848a49f12e",
+        "type": "inject",
+        "z": "390ea0da8ecf1411",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1",
+        "payloadType": "str",
+        "x": 370,
+        "y": 140,
+        "wires": [
+            [
+                "6bb843c097e224f5",
+                "86d6969d62e981a9"
+            ]
+        ]
+    },
+    {
+        "id": "a4860197c6f1a537",
+        "type": "debug",
+        "z": "390ea0da8ecf1411",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "8917c0df21f8b153",
+        "type": "mysql",
+        "z": "390ea0da8ecf1411",
+        "mydb": "f7d0f48f5c262fb9",
+        "name": "",
+        "x": 780,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1b76f4a840d9813d",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "/dev/ttyACM0",
+        "serialbaud": "115200",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "f7d0f48f5c262fb9",
+        "type": "MySQLdatabase",
+        "name": "",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "monitoreo_nutricional",
+        "tz": "-06:00",
+        "charset": "UTF8"
+    },
+    {
+        "id": "0dcef12bf52b9e79",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-node-mysql": "2.0.0"
+        }
+    }
+]
