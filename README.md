@@ -35,6 +35,8 @@ El proyecto consiste en monitorear a distancia un cultivo de vainilla utilizando
 
 ### Arquitectura
 
+![Arquitectura](https://github.com/AntonioAMCarbajal/Proyecto-Rancho-Benek/blob/main/Imagenes/Arquitectura%20del%20sistema.jpg "Arquitectura")
+
 ### Puesta en operación
 
 El proyecto consiste en el monitoreo de macronutrientes primarios con un sensor 7 en 1 (temperatura, humedad, conductividad electrica, ph, nitrogeno, fosforo y potasio) y la medición de parametros ambientales (temperatura y humedad) con un sensor DHT22. Incorpora una tarjeta de desarrollo LilyGo en sitio y otra en la recepción.
