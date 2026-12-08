@@ -5,7 +5,7 @@
 
 
 |No.|Descripción|Cantidad|Unidad|
-| :------------: | :------------: | :------------: |
+| :------------: | :------------: | :------------: | :------------: |
 |1|Tarjeta de desarrollo Lilygo|2|Piezas|
 |2|Eliminador 9v a 1A|1|Pieza|
 |3|Conector tipo plug hembra|1|Pieza|
@@ -23,6 +23,7 @@
 |15|Placa de Circuito Impreso|1|Pieza|
 |16|Alambre para protoboard|6|Metros|
 |17|Termofit|20|Piezas|
+
 
 ### Arquitectura
 
