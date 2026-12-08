@@ -1,8 +1,9 @@
 # Proyecto-Rancho-Benek
 ### Descripción General del proyecto
 
-### Componentes
+El proyecto consiste en monitorear a distancia un cultivo de vainilla utilizando la tecnología LoRa para comunicación por radiofrecuencia, evitando depender siempre de internet o señal 3G/4G/5G. Aunque el proyecto esta pensado para funcionar en modalidad offline, se implementó una modalidad con acceso a internet que permite consultar toda la información a través de un enlace y una aplicación móvil que muestra toda la información.
 
+### Componentes
 
 |No.|Descripción|Cantidad|Unidad|
 | :------------: | :------------: | :------------: | :------------: |
@@ -23,7 +24,14 @@
 |15|Placa de Circuito Impreso|1|Pieza|
 |16|Alambre para protoboard|6|Metros|
 |17|Termofit|20|Piezas|
+|18|Pines header hembra-macho|4|Piezas|
 
+### Programas utilizados
+1._Node.js 24.23.0
+2._Node-RED v5.0.10
+3._Grafana 13.4.0
+4._phpmyadmin
+5._Arduino IDE
 
 ### Arquitectura
 
