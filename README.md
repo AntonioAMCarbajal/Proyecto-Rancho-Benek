@@ -2,6 +2,8 @@
 ### Descripción General del proyecto
 
 ### Componentes
+
+
 |No.|Descripción|Cantidad|Unidad|
 | :------------: | :------------: | :------------: |
 |1|Tarjeta de desarrollo Lilygo|2|Piezas|
