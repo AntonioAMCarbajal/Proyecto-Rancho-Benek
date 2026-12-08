@@ -34,9 +34,14 @@ El proyecto consiste en monitorear a distancia un cultivo de vainilla utilizando
 5. Arduino IDE
 
 ### Arquitectura
-
+El sistema esta diseñado de la siguiente manera:
 ![Arquitectura](https://github.com/AntonioAMCarbajal/Proyecto-Rancho-Benek/blob/main/Imagenes/Arquitectura%20del%20sistema.jpg "Arquitectura")
 
-### Puesta en operación
+Las tarjetas LILYGO fueron configuradas para comunicarse entre ellas de forma half-duplex, es decir, que tienen el rol de emisor o de receptor segun la circunstancia. Por ejemplo, el servidor envia una señal por puerto serial cuando debe de solicitarse el dato adquirido en campo, por consiguiente, ese dato viaja a la tarjeta que se encuentra conectada a la computadora y posteriormente envia por LoRa un paquete de información para solicitar el muestreo. Luego, la tarjeta en campo recibe esta información y devuelve un paquete con los datos, que recepcionará la tarjeta conectada al servidor del sistema.
 
-El proyecto consiste en el monitoreo de macronutrientes primarios con un sensor 7 en 1 (temperatura, humedad, conductividad electrica, ph, nitrogeno, fosforo y potasio) y la medición de parametros ambientales (temperatura y humedad) con un sensor DHT22. Incorpora una tarjeta de desarrollo LilyGo en sitio y otra en la recepción.
+### Puesta en operación
+La primera parte de la puesta en operación del sistema se centrará en la configuración del servidor, la Raspberry pi 5, y porteriormente se abordará el tema de la programación y operación de las placas electrónicas, es decir, el hardware.
+
+1. Instalación del Sistema Operativo
+a. Descargar el sistema operativo a través del siguiente enlace: [Descargar Raspi OS](https://www.raspberrypi.com/software/operating-systems/ "Descargar Raspi OS") el cual corresponde a la pagina oficial.
+b. Descargar e instalar el programa oficial para bootear memorias microSD que proporciona la pagina oficial e iniciar el programa: [Raspberry Pi Imager](https://www.raspberrypi.com/software/ "Raspberry Pi Imager")
