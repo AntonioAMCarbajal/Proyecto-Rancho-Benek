@@ -27,11 +27,11 @@ El proyecto consiste en monitorear a distancia un cultivo de vainilla utilizando
 |18|Pines header hembra-macho|4|Piezas|
 
 ### Programas utilizados
-1._Node.js 24.23.0
-2._Node-RED v5.0.10
-3._Grafana 13.4.0
-4._phpmyadmin
-5._Arduino IDE
+1. Node.js 24.23.0
+2. Node-RED v5.0.10
+3. Grafana 13.4.0
+4. phpmyadmin
+5. Arduino IDE
 
 ### Arquitectura
 
