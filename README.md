@@ -1,10 +1,10 @@
-# 🌱 Proyecto Rancho Benek: Sistema de Monitoreo Ambiental y de Macronutrientes
+# Proyecto Rancho Benek: Sistema de Monitoreo Ambiental y de Macronutrientes
 
 ![Estado del Proyecto](https://img.shields.io/badge/Estado-En_Desarrollo-brightgreen)
 ![Hardware](https://img.shields.io/badge/Hardware-ESP32_LoRa_%7C_Raspberry_Pi_5-blue)
 ![Software](https://img.shields.io/badge/Software-Node--RED_%7C_Grafana_%7C_MariaDB-orange)
 
-## 📋 Descripción General del Proyecto
+## Descripción General del Proyecto
 
 El **Proyecto Rancho Benek** consiste en un sistema telemétrico para el monitoreo remoto de parámetros ambientales y macronutrientes de suelo en un cultivo de vainilla. El sistema utiliza tecnología **LoRa (Long Range)** para la comunicación inalámbrica por radiofrecuencia, garantizando la transmisión de datos en zonas agrícolas sin depender de cobertura celular (3G/4G/5G) o conexión permanente a internet.
 
@@ -12,7 +12,7 @@ Aunque la arquitectura central está diseñada para operar de manera completamen
 
 ---
 
-## 🛠️ Lista de Materiales y Componentes (BOM)
+## Lista de Materiales y Componentes (BOM)
 
 | No. | Descripción del Componente | Cantidad | Unidad |
 | :---: | :--- | :---: | :---: |
@@ -37,7 +37,7 @@ Aunque la arquitectura central está diseñada para operar de manera completamen
 
 ---
 
-## 💻 Stack Tecnológico y Programas Utilizados
+## Stack Tecnológico y Programas Utilizados
 
 * **Entorno de ejecución:** Node.js `v24.23.0` (gestionado mediante NVM)
 * **Orquestación de flujos IoT:** Node-RED `v5.0.10`
@@ -47,7 +47,7 @@ Aunque la arquitectura central está diseñada para operar de manera completamen
 
 ---
 
-## 🏗️ Arquitectura del Sistema
+## Arquitectura del Sistema
 
 El sistema opera bajo un esquema de comunicación **half-duplex** entre dos nodos **LilyGO LoRa32**, alternando roles de emisor y receptor mediante un protocolo de solicitud-respuesta (*polling*):
 
@@ -60,7 +60,7 @@ El sistema opera bajo un esquema de comunicación **half-duplex** entre dos nodo
 
 ---
 
-## 🚀 Guía de Puesta en Operación
+## Guía de Puesta en Operación
 
 La implementación se divide en dos etapas principales: la configuración del servidor local en la **Raspberry Pi 5** y la programación/despliegue del hardware en campo.
 
@@ -95,7 +95,7 @@ Para instalar grafana, debe dirigirse al siguiente enlace: [Grafana](https://gra
 Para correr node-RED como servicio, es decir, que inicie con el sistema operativo, debe de realizar lo siguiente y tome en cuenta que el procedimiento funciona si NodeRED fue instalado dentro de NVM (Node Version Manager):
 
 1. Crea el archivo del servicio en systemd, copiando y pegando este bloque completo en la terminal y presionar Enter:
-'sudo tee /etc/systemd/system/nodered.service > /dev/null << 'EOF'
+`sudo tee /etc/systemd/system/nodered.service > /dev/null << 'EOF'
 [Unit]
 Description=Node-RED graphical event wiring tool
 Wants=network.target
@@ -113,14 +113,14 @@ RestartSec=10
 
 [Install]
 WantedBy=multi-user.target
-EOF'
+EOF`
 
 2. Recarga systemd y habilita el arranque automático ejecutando estos dos comandos para que el sistema reconozca el nuevo servicio y lo active en cada inicio:
-'sudo systemctl daemon-reload'
-'sudo systemctl enable nodered.service'
+`sudo systemctl daemon-reload`
+`sudo systemctl enable nodered.service`
 Aparecerá el mensaje Created symlink /etc/systemd/system/multi-user.target.wants/nodered.service → /etc/systemd/system/nodered.service
 
 3. Inicia el servicio ahora mismo y comprueba su estado:
-'sudo systemctl start nodered.service'
-'sudo systemctl status nodered.service'
+`sudo systemctl start nodered.service`
+`sudo systemctl status nodered.service`
 Verificación: Verás en texto verde active (running). Presiona la tecla q para salir de esa vista y abre http://localhost:1880 en el navegador para confirmar que carga tu entorno.
