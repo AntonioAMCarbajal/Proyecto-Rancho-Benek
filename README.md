@@ -54,6 +54,46 @@ e. Configurar usuarios, contraseñas, redes wifi y actualizar, para que tenga la
 - Descarga e instala nvm: curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
 - En lugar de reiniciar la shell: \. "$HOME/.nvm/nvm.sh"
 - Descarga e instala Node.js: nvm install 26
-- Verifica la version de Node.js: node -v # DeberÃ­a mostrar "v26.14.0".
+- Verifica la version de Node.js: node -v # DeberÃa mostrar "v26.14.0".
 - Verifica version de npm: npm -v # Deber­a mostrar "11.21.3".
 
+   Descargar Node-RED a través del siguiente enlace [Node-RED](https://nodered.org/docs/getting-started/raspberrypi). 'bash <(curl -sL https://github.com/node-red/linux-installers/releases/latest/download/install-update-nodered-deb)'
+  Para correr node-RED como servicio, es decir, que inicie cuando el sistema arranque, sin que un usuario lo inicialice.
+  Node-RED instalado dentro de NVM (Node Version Manager)
+  Como no se instaló con el script del sistema de Raspberry Pi, systemd no tiene registrado el servicio nodered.service. Puedes crear el archivo del servicio manualmente apuntando exactamente a esa ruta de NVM para que arranque solo al encender la Raspberry Pi. Sigue estos pasos en la terminal:
+
+  
+Crea el archivo del servicio en systemd:
+Copia y pega este bloque completo en la terminal y presiona Enter:
+sudo tee /etc/systemd/system/nodered.service > /dev/null << 'EOF'
+[Unit]
+Description=Node-RED graphical event wiring tool
+Wants=network.target
+After=network.target
+
+[Service]
+Type=simple
+User=luis-reyes
+Group=luis-reyes
+WorkingDirectory=/home/luis-reyes
+Environment="PATH=/home/luis-reyes/.nvm/versions/node/v24.23.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/home/luis-reyes/.nvm/versions/node/v24.23.0/bin/node-red
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+Recarga systemd y habilita el arranque automático:
+Ejecuta estos dos comandos para que el sistema reconozca el nuevo servicio y lo active en cada inicio:
+'sudo systemctl daemon-reload'
+'sudo systemctl enable nodered.service'
+Verificación: Aparecerá el mensaje Created symlink /etc/systemd/system/multi-user.target.wants/nodered.service → /etc/systemd/system/nodered.service
+
+Inicia el servicio ahora mismo y comprueba su estado:
+Arranca Node-RED y verifica que esté corriendo sin errores:
+'sudo systemctl start nodered.service'
+'sudo systemctl status nodered.service'
+
+Verificación: Verás en texto verde active (running). Presiona la tecla q para salir de esa vista y abre http://localhost:1880 en el navegador para confirmar que carga tu entorno.
