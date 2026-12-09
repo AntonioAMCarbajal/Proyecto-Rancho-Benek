@@ -105,9 +105,19 @@ La implementación se divide en dos etapas principales: la configuración del se
    ```bash
    bash <(curl -sL [https://github.com/node-red/linux-installers/releases/latest/download/install-update-nodered-deb](https://github.com/node-red/linux-installers/releases/latest/download/install-update-nodered-deb))
    ```
-
+Para ingresar a la ventana principal de NodeRED, es necesario colocar en el navegador la siguiente dirección, que apunta al servidor local y al puerto 1880.
+   `localhost:1880`
+   
 ##### Grafana
-Para instalar **Grafana**, dirígete al siguiente enlace oficial y sigue las instrucciones correspondientes a la arquitectura del equipo: [Grafana](https://grafana.com/grafana/download?pg=get&plcmt=selfmanaged-box1-cta1).
+Para instalar **Grafana**, dirígete al siguiente enlace oficial y sigue las instrucciones correspondientes a la arquitectura del equipo: [Grafana](https://grafana.com/grafana/download?pg=get&plcmt=selfmanaged-box1-cta1) o copia y pega este comando tomado de la fuente oficial bajo la arquitectura Linux on ARM64, Ubuntu and Debian (ARM64).
+   ```bash
+   sudo apt-get install -y adduser libfontconfig1 musl
+   wget https://dl.grafana.com/grafana-enterprise/release/13.4.0/grafana-enterprise_13.4.0_47910217634_linux_arm64.deb
+   sudo dpkg -i grafana-enterprise_13.4.0_47910217634_linux_arm64.deb
+   ```
+
+Grafana, al igual que NodeRED, corre en el servidor local en el puerto 3000, y se accede a través de la siguiente dirección en el navegador, siempre y cuando se encuentre habilitado el servicio.
+`localhost:3000`
 
 #### 3. Automatización de Servicios
 
@@ -149,3 +159,17 @@ Para ejecutar **Node-RED** como servicio —de modo que inicie automáticamente 
    sudo systemctl start nodered.service
    sudo systemctl status nodered.service
    ```
+
+#### Grafana
+Cuando se instala Grafana en Raspberry Pi OS (mediante repositorio apt o paquete .deb), el instalador crea automáticamente su unidad de systemd llamada grafana-server, aunque viene deshabilitada por defecto para no consumir memoria hasta que el usuario la active.
+
+1. Habilitar el servicio para que arranque al encender la Raspberry Pi:
+   `sudo systemctl daemon-reload`
+   `sudo systemctl enable grafana-server`
+La terminal responderá con Synchronizing state of grafana-server.service... y creará el enlace simbólico en multi-user.target.wants.
+
+2. Inicia el servidor en segundo plano:
+   `sudo systemctl start grafana-server`
+
+3. Para comprobar que el servicio esta corriendo se puede ejecutar el siguiente comando:
+   `sudo systemctl status grafana-server`
