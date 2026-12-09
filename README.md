@@ -45,3 +45,15 @@ La primera parte de la puesta en operación del sistema se centrará en la confi
 1. Instalación del Sistema Operativo
 a. Descargar el sistema operativo a través del siguiente enlace: [Descargar Raspi OS](https://www.raspberrypi.com/software/operating-systems/ "Descargar Raspi OS") el cual corresponde a la pagina oficial.
 b. Descargar e instalar el programa oficial para bootear memorias microSD que proporciona la pagina oficial e iniciar el programa: [Raspberry Pi Imager](https://www.raspberrypi.com/software/ "Raspberry Pi Imager")
+c. Seguir los pasos que menciona el programa, es decir, la seleccion de la tarjeta Raspberry, seleccionar la opción de "Usar Personalizado", buscar y seleccionar la imagen del sistema operativo que se descargo anteriormente, seleccionar el almacenamiento (Micro SD) y proceder a cargar el sistema operativo.
+d. Se conecta la micro SD a la raspberry pi y se energiza para que inicie el sistema.
+e. Configurar usuarios, contraseñas, redes wifi y actualizar, para que tenga las librerias mas recientes.
+
+2. Instalación de los programas
+   Descargar node.js en su versión más estable, para ello deberá visitar la pagina y seguir los comandos de instalación que sugiere el fabricante: [Node.js](https://nodejs.org/es/download)
+- Descarga e instala nvm: curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
+- En lugar de reiniciar la shell: \. "$HOME/.nvm/nvm.sh"
+- Descarga e instala Node.js: nvm install 26
+- Verifica la version de Node.js: node -v # DeberÃ­a mostrar "v26.14.0".
+- Verifica version de npm: npm -v # Deber­a mostrar "11.21.3".
+
