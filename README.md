@@ -97,3 +97,5 @@ Arranca Node-RED y verifica que esté corriendo sin errores:
 'sudo systemctl status nodered.service'
 
 Verificación: Verás en texto verde active (running). Presiona la tecla q para salir de esa vista y abre http://localhost:1880 en el navegador para confirmar que carga tu entorno.
+
+Para instalar grafana, debe dirigirse al siguiente enlace: [Grafana](https://grafana.com/grafana/download?pg=get&plcmt=selfmanaged-box1-cta1)
