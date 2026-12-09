@@ -75,52 +75,77 @@ La implementación se divide en dos etapas principales: la configuración del se
    `sudo apt update && sudo apt upgrade -y'
 
 
-#### 2. Instalación de los programas
-##### Node.js
-1. Instalar node.js en su versión más estable, para ello deberá visitar la pagina y seguir los comandos de instalación que sugiere el fabricante: [Node.js](https://nodejs.org/es/download). Los comandos se encuentran tambien en los siguientes pasos.
-2. Descargar e instalar nvm: curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
-3. En lugar de reiniciar la shell: \. "$HOME/.nvm/nvm.sh"
-4. Descarga e instala Node.js: nvm install 26
-5. Verifica la version de Node.js: node -v # DeberÃa mostrar "v26.14.0".
-6. Verifica version de npm: npm -v # Deber­a mostrar "11.21.3".
+#### 2. Instalación de los Programas
 
-##### NodeRED
-1. Descargar Node-RED a través del siguiente enlace [Node-RED](https://nodered.org/docs/getting-started/raspberrypi). 'bash <(curl -sL https://github.com/node-red/linux-installers/releases/latest/download/install-update-nodered-deb)'
+##### Node.js
+1. Para instalar **Node.js** en su versión más estable, visita la página oficial [Node.js](https://nodejs.org/es/download) y sigue los comandos de instalación sugeridos por el fabricante, los cuales se detallan a continuación.
+2. Descarga e instala **NVM** (*Node Version Manager*):
+   ```bash
+   curl -o- [https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh](https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh) | bash
+   ```
+3. Carga NVM en la sesión actual sin necesidad de reiniciar la *shell*:
+   ```bash
+   \. "$HOME/.nvm/nvm.sh"
+   ```
+4. Descarga e instala Node.js:
+   ```bash
+   nvm install 26
+   ```
+5. Verifica la versión instalada de Node.js (debería mostrar `v26.14.0`):
+   ```bash
+   node -v
+   ```
+6. Verifica la versión instalada de npm (debería mostrar `11.21.3`):
+   ```bash
+   npm -v
+   ```
+
+##### Node-RED
+1. Descarga e instala **Node-RED** siguiendo las indicaciones del portal oficial [Node-RED](https://nodered.org/docs/getting-started/raspberrypi) mediante el siguiente comando:
+   ```bash
+   bash <(curl -sL [https://github.com/node-red/linux-installers/releases/latest/download/install-update-nodered-deb](https://github.com/node-red/linux-installers/releases/latest/download/install-update-nodered-deb))
+   ```
 
 ##### Grafana
-Para instalar grafana, debe dirigirse al siguiente enlace: [Grafana](https://grafana.com/grafana/download?pg=get&plcmt=selfmanaged-box1-cta1)
+Para instalar **Grafana**, dirígete al siguiente enlace oficial y sigue las instrucciones correspondientes a la arquitectura del equipo: [Grafana](https://grafana.com/grafana/download?pg=get&plcmt=selfmanaged-box1-cta1).
 
-#### 3. Automatización de servicios
-##### NodeRED
-Para correr node-RED como servicio, es decir, que inicie con el sistema operativo, debe de realizar lo siguiente y tome en cuenta que el procedimiento funciona si NodeRED fue instalado dentro de NVM (Node Version Manager):
+#### 3. Automatización de Servicios
 
-1. Crea el archivo del servicio en systemd, copiando y pegando este bloque completo en la terminal y presionar Enter:
-`sudo tee /etc/systemd/system/nodered.service > /dev/null << 'EOF'
-[Unit]
-Description=Node-RED graphical event wiring tool
-Wants=network.target
-After=network.target
+##### Node-RED
+Para ejecutar **Node-RED** como servicio —de modo que inicie automáticamente junto con el sistema operativo—, realiza el siguiente procedimiento (aplicable cuando Node-RED fue instalado dentro de **NVM**):
 
-[Service]
-Type=simple
-User=luis-reyes
-Group=luis-reyes
-WorkingDirectory=/home/luis-reyes
-Environment="PATH=/home/luis-reyes/.nvm/versions/node/v24.23.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-ExecStart=/home/luis-reyes/.nvm/versions/node/v24.23.0/bin/node-red
-Restart=on-failure
-RestartSec=10
+1. Crea el archivo de definición del servicio en `systemd` copiando y pegando este bloque completo en la terminal y presionando `Enter`:
+   ```bash
+   sudo tee /etc/systemd/system/nodered.service > /dev/null << 'EOF'
+   [Unit]
+   Description=Node-RED graphical event wiring tool
+   Wants=network.target
+   After=network.target
 
-[Install]
-WantedBy=multi-user.target
-EOF`
+   [Service]
+   Type=simple
+   User=luis-reyes
+   Group=luis-reyes
+   WorkingDirectory=/home/luis-reyes
+   Environment="PATH=/home/luis-reyes/.nvm/versions/node/v24.23.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+   ExecStart=/home/luis-reyes/.nvm/versions/node/v24.23.0/bin/node-red
+   Restart=on-failure
+   RestartSec=10
 
-2. Recarga systemd y habilita el arranque automático ejecutando estos dos comandos para que el sistema reconozca el nuevo servicio y lo active en cada inicio:
-`sudo systemctl daemon-reload`
-`sudo systemctl enable nodered.service`
-Aparecerá el mensaje Created symlink /etc/systemd/system/multi-user.target.wants/nodered.service → /etc/systemd/system/nodered.service
+   [Install]
+   WantedBy=multi-user.target
+   EOF
+   ```
 
-3. Inicia el servicio ahora mismo y comprueba su estado:
-`sudo systemctl start nodered.service`
-`sudo systemctl status nodered.service`
-Verificación: Verás en texto verde active (running). Presiona la tecla q para salir de esa vista y abre http://localhost:1880 en el navegador para confirmar que carga tu entorno.
+2. Recarga `systemd` y habilita el arranque automático ejecutando estos dos comandos para que el sistema reconozca el nuevo servicio y lo active en cada inicio:
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable nodered.service
+   ```
+   Como confirmación, aparecerá el mensaje `Created symlink /etc/systemd/system/multi-user.target.wants/nodered.service → /etc/systemd/system/nodered.service`.
+
+3. Inicia el servicio y comprueba su estado:
+   ```bash
+   sudo systemctl start nodered.service
+   sudo systemctl status nodered.service
+   ```
